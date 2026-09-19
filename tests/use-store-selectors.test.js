@@ -8,6 +8,7 @@ ruleTester.run('use-store-selectors', rule, {
   valid: [
     'count = useStore(state => state.count);',
     'count = useCountStore(state => state.count);',
+    'const selectCount = state => state.count; count = useStore(selectCount);',
     'const { count, increment } = useStore(state => ({ count: state.count, increment: state.increment }), shallow);',
     'const { count, increment } = useCountStore(state => ({ count: state.count, increment: state.increment }), shallow);'
   ],
